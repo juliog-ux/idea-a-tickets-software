@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Cómo descomponer dos entregables reales de software en tickets de arquitectura, frontend y backend.">
+<title>De la idea a los tickets · Desarrollo de software</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1428;--surface:#141f36;--quiet:#192740;--line:#2b3c5c;--ink:#f0f5ff;--muted:#b7c5de;--lilac:#dccaff;--lilac-bg:#332654;--mint:#a8f3df;--mint-bg:#153b3e;--width:76rem}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.52 system-ui,"Segoe UI",sans-serif}
+main{max-width:var(--width);margin:auto;padding:clamp(1rem,4vw,3rem)}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:clamp(2.35rem,6vw,4.65rem);line-height:1.03;letter-spacing:-.058em;max-width:16ch}
+h2{font-size:clamp(1.35rem,2.3vw,1.8rem);letter-spacing:-.03em;line-height:1.16;overflow-wrap:anywhere}
+h3{font-size:1.03rem;line-height:1.3}
+a{color:#d3dfff;text-decoration-thickness:1px;text-underline-offset:.2rem}
+a:hover{color:#fff}
+a:focus-visible{outline:2px solid var(--mint);outline-offset:4px;border-radius:3px}
+.hero{padding:clamp(1.2rem,4vw,3rem);background:linear-gradient(125deg,#1e2d51,#1a2141 70%,#182b3d);border:1px solid #34476e;border-radius:1.4rem}
+.hero p{margin-top:.75rem;color:#d7e1f6;max-width:68ch;font-size:1.08rem}
+.kicker{font-size:.84rem;font-weight:750;letter-spacing:.1em;color:#d8ccfc;margin-bottom:.8rem}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem;align-items:start}
+.case{min-width:0;padding:clamp(1rem,3vw,1.55rem);background:var(--surface);border:1px solid var(--line);border-radius:1.15rem;display:grid;gap:.85rem}
+.arch{--accent:var(--lilac);--accent-bg:var(--lilac-bg)}
+.layers{--accent:var(--mint);--accent-bg:var(--mint-bg)}
+.badge{display:inline-block;font-size:.88rem;font-weight:750;background:var(--accent-bg);color:var(--accent);padding:.27rem .55rem;border-radius:.45rem;margin-bottom:.46rem}
+.project{margin-top:.4rem;color:var(--muted);font-size:.92rem}
+.rule{margin:.2rem 0;color:var(--muted)}
+.work{display:grid;list-style:none;padding:0}
+.work li{display:grid;gap:.2rem;padding:.72rem 0;border-top:1px solid var(--line)}
+.work b{color:var(--accent);font-size:.88rem}
+.work p{color:#e2ebfa}
+code{font: .87em/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;background:#0d182d;border-radius:.3rem;padding:.1rem .25rem}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:.42rem;padding:.7rem .75rem;border:1px solid var(--line);border-radius:.7rem;background:#101a30;color:var(--muted);font-size:.91rem}
+.chain span{background:var(--quiet);color:var(--ink);border-radius:.3rem;padding:.18rem .4rem}
+.done{padding:.65rem .8rem;background:var(--accent-bg);color:var(--accent);border-radius:.65rem}
+.inputs{margin-top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:1.15rem;padding:clamp(1rem,3vw,1.45rem)}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:.75rem}
+.modes article{border-left:2px solid #536a95;padding:.08rem .75rem}
+.modes p{margin-top:.24rem;color:var(--muted)}
+.note{margin-top:.85rem;padding-top:.7rem;border-top:1px solid var(--line);color:var(--muted)}
+.note strong{color:var(--ink)}
+footer{margin-top:.75rem;color:var(--muted);font-size:.82rem}
+.refs{margin-top:.28rem}
+@media(max-width:820px){.cases{grid-template-columns:1fr}}
+@media(max-width:620px){.modes{grid-template-columns:1fr}.case,.inputs{border-radius:.85rem}.hero{border-radius:1rem}}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.case{break-inside:avoid}}
+</style>
+</head>
+<body><main>
+<header class="hero">
+<div class="kicker">CONEKTADOS TASKS · DESARROLLO DE SOFTWARE</div>
+<h1>De la idea a los tickets</h1>
+<p>Dos formas de descomponer una entrega de software. El contenedor define el resultado que se quiere probar. Los tickets especifican qué código o decisión necesita cada responsable.</p>
+</header>
+
+<section class="cases" aria-label="Dos contenedores técnicos">
+<article class="case arch">
+<header><div class="badge">Diseño e implementación</div><h2>Extraer Documentos como módulo piloto</h2><p class="project">ASTRA · Astra Core · <code>ASTRA-ACR-0-001</code></p></header>
+<p class="rule">Úsalo cuando hay que cerrar una decisión de arquitectura antes de empezar a mover código.</p>
+<div class="chain" aria-label="Secuencia: acordar el límite, extraer el código, validar en staging"><span>Acuerdo de diseño</span> → <span>Extracción del código</span> → <span>Staging</span></div>
+<ul class="work">
+<li><b>Diseño técnico · Arquitectura</b><h3>Definir los límites y contratos de Documentos</h3><p>Mapear rutas y dependencias de autenticación, datos y archivos. Acordar qué expone el módulo y qué servicios quedan en el núcleo. Registrar la decisión y el plan de pruebas.</p></li>
+<li><b>Implementación · Desarrollo</b><h3>Extraer el módulo en una copia de Gestionar</h3><p>Mover el código al límite acordado, cambiar las dependencias directas por el contrato del módulo y montar el piloto con datos de prueba.</p></li>
+<li><b>Validación · QA técnico</b><h3>Comprobar los flujos del piloto en staging</h3><p>Ejecutar los casos acordados y registrar la evidencia. <code>ASTRA-ACR-0-003</code> ya plantea la batería de pruebas del piloto.</p></li>
+</ul>
+<p class="done"><strong>Listo cuando</strong> Documentos funciona en staging y están documentados el límite del módulo y los resultados de la validación.</p>
+</article>
+
+<article class="case layers">
+<header><div class="badge">Frontend y backend</div><h2>Reasignar tickets desde la matriz</h2><p class="project">NT · Sistema de Gestión · <a href="https://github.com/suspensionesccs/gestion-app/pull/303">PR #303</a></p></header>
+<p class="rule">Úsalo cuando el comportamiento ya está definido y la interfaz y la API pueden avanzar con un contrato compartido.</p>
+<div class="chain" aria-label="Flujo: selección en React, petición POST y transacción de responsables"><span>Selección en React</span> → <span>POST de asignación</span> → <span>Transacción</span></div>
+<ul class="work">
+<li><b>Frontend · React</b><h3>Implementar el selector de tickets y responsable</h3><p>En <code>asignar-en-coordinacion.tsx</code>, permitir seleccionar uno o varios tickets, confirmar el destino y refrescar la matriz tras guardar. Ante un conflicto, ofrecer actualizar la vista.</p></li>
+<li><b>Backend · Next.js y Prisma</b><h3>Validar y guardar la reasignación en lote</h3><p><code>POST /api/focus/coordinacion/asignaciones</code> recibe proyecto, tickets, origen, destino y modo. Valida acceso y guarda responsables e historial en una transacción. Responde <code>409</code> cuando la selección quedó desactualizada.</p></li>
+<li><b>Integración · QA</b><h3>Probar el mismo cambio en pantalla y en la API</h3><p>Verificar permisos, reasignación de varias tarjetas y rechazo de un lote inválido. Comprobar que el vencimiento y el día visible de cada ticket se conservan.</p></li>
+</ul>
+<p class="done"><strong>Listo cuando</strong> el PM mueve los tickets a otra fila, las fechas se conservan y los conflictos se pueden resolver desde la pantalla.</p>
+</article>
+</section>
+
+<section class="inputs" aria-label="Cómo prepara los tickets la skill">
+<h2>Qué hace la skill con cada entrada</h2>
+<div class="modes">
+<article><h3>Transcripción</h3><p>Distingue la decisión tomada de la alternativa debatida. Si todavía no se acordó el límite de un módulo, redacta primero el ticket de diseño.</p></article>
+<article><h3>Indicación</h3><p>Convierte la regla de producto en contrato y pruebas. Por ejemplo, «reasignar sin mover fechas» se verifica tanto en la interfaz como en la API.</p></article>
+<article><h3>Idea nueva</h3><p>Propone el piloto o flujo más pequeño que se pueda probar. Deja explícitos los supuestos y las decisiones técnicas pendientes.</p></article>
+</div>
+<p class="note"><strong>Asignación.</strong> Se propone un responsable por ticket según el frente. El ticket padre reúne el resultado y el criterio de cierre. La matriz sigue mostrando persona, día, empresa y proyecto.</p>
+</section>
+<footer>Los proyectos y referencias son reales. Los títulos de las subtareas y los roles describen un desglose propuesto del trabajo.</footer>
+</main></body>
+</html>
