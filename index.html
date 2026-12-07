@@ -36,6 +36,14 @@ code{font: .87em/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;bac
 .chain span{background:var(--quiet);color:var(--ink);border-radius:.3rem;padding:.18rem .4rem}
 .done{padding:.65rem .8rem;background:var(--accent-bg);color:var(--accent);border-radius:.65rem}
 .inputs{margin-top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:1.15rem;padding:clamp(1rem,3vw,1.45rem)}
+.timeline{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+.timeline article{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:.85rem;padding:1rem}
+.timeline article::before{content:"";display:block;width:.65rem;height:.65rem;border-radius:50%;background:var(--mint);margin-bottom:.7rem}
+.timeline p{color:var(--muted);margin-top:.35rem;font-size:.93rem}
+.concepts{margin-top:1rem;background:var(--surface);border:1px solid var(--line);border-radius:1.15rem;padding:1.4rem}
+.concepts dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin-bottom:0}
+.concepts dt{font-weight:750;color:var(--mint)}
+.concepts dd{margin:.2rem 0 0;color:var(--muted)}
 .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin-top:.75rem}
 .modes article{border-left:2px solid #536a95;padding:.08rem .75rem}
 .modes p{margin-top:.24rem;color:var(--muted)}
@@ -44,7 +52,7 @@ code{font: .87em/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;bac
 footer{margin-top:.75rem;color:var(--muted);font-size:.82rem}
 .refs{margin-top:.28rem}
 @media(max-width:820px){.cases{grid-template-columns:1fr}}
-@media(max-width:620px){.modes{grid-template-columns:1fr}.case,.inputs{border-radius:.85rem}.hero{border-radius:1rem}}
+@media(max-width:620px){.modes,.timeline,.concepts dl{grid-template-columns:1fr}.case,.inputs{border-radius:.85rem}.hero{border-radius:1rem}}
 @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.case{break-inside:avoid}}
 </style>
 </head>
@@ -54,6 +62,13 @@ footer{margin-top:.75rem;color:var(--muted);font-size:.82rem}
 <h1>De la idea a los tickets</h1>
 <p>Dos formas de descomponer una entrega de software. El contenedor define el resultado que se quiere probar. Los tickets especifican qué código o decisión necesita cada responsable.</p>
 </header>
+
+<section class="timeline" aria-label="Flujo de trabajo de la skill">
+<article><h3>1. Recibir la idea</h3><p>Leer la transcripción o indicación y distinguir acuerdos, preguntas y responsables confirmados.</p></article>
+<article><h3>2. Revisar el proyecto</h3><p>Buscar tickets existentes, dependencias y decisiones técnicas para aprovechar lo que ya está registrado.</p></article>
+<article><h3>3. Definir la entrega</h3><p>Redactar el resultado, el criterio de cierre y decidir cómo repartir diseño, implementación o frentes técnicos.</p></article>
+<article><h3>4. Preparar los tickets</h3><p>Reunir subtareas bajo el entregable y proponer responsables por tarea. La matriz muestra lo asignado por persona y día.</p></article>
+</section>
 
 <section class="cases" aria-label="Dos contenedores técnicos">
 <article class="case arch">
@@ -81,6 +96,17 @@ footer{margin-top:.75rem;color:var(--muted);font-size:.82rem}
 </article>
 </section>
 
+<section class="concepts" aria-label="Conceptos del flujo">
+<h2>Conceptos</h2>
+<dl>
+<div><dt>Entregable</dt><dd>Resultado concreto que el equipo puede comprobar, como un módulo funcionando en un entorno de prueba.</dd></div>
+<div><dt>Contenedor de trabajo</dt><dd>Agrupación de tickets que contribuyen al mismo resultado. El ticket padre reúne el objetivo y su criterio de cierre.</dd></div>
+<div><dt>Diseño e implementación</dt><dd>Separa la decisión técnica que define límites o contratos del trabajo de código que la lleva a la práctica.</dd></div>
+<div><dt>Frontend y backend</dt><dd>Organiza el trabajo de interfaz y el del servidor alrededor de un comportamiento y un contrato compartidos.</dd></div>
+<div><dt>Criterio de cierre</dt><dd>Condición observable que permite comprobar que el entregable está listo.</dd></div>
+<div><dt>Dependencia</dt><dd>Decisión o trabajo previo necesario para empezar o completar otra tarea.</dd></div>
+</dl>
+</section>
 <section class="inputs" aria-label="Cómo prepara los tickets la skill">
 <h2>Qué hace la skill con cada entrada</h2>
 <div class="modes">
